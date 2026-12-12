@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet Tooth: a calm dental clinic, ask for a call back</title>
+<meta name="description" content="Tap the tooth that bothers you and leave a number. We call back, explain what comes next and name the price before you come in.">
+<meta name="theme-color" content="#e6f2ee">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#book" data-t="skip">Skip to the form</a>
+
+<header class="top">
+  <a class="logo" href="#top">
+    <svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 5c-3-3-13-4-13 7 0 8 3 9 4 15 1 5 5 6 6 1 1-4 1-7 3-7s2 3 3 7c1 5 5 4 6-1 1-6 4-7 4-15C29 1 19 2 16 5z" fill="currentColor"/></svg>
+    Quiet Tooth
+  </a>
+  <nav aria-label="Main">
+    <a href="#prices" data-t="navPrices">Prices</a>
+    <a href="#first" data-t="navFirst">First visit</a>
+    <a href="#visit" data-t="navVisit">Find us</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="uk" aria-pressed="false" lang="uk">УКР</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 data-t="h1">Show us where it hurts</h1>
+        <p data-t="lead">Tap the tooth and leave your number. We’ll call you back, explain what comes next and name the price before you come in.</p>
+        <p class="alt"><button type="button" class="btn" id="nohurt" data-t="noHurt">Nothing hurts, I need a check-up</button></p>
+      </div>
+      <div class="mouth">
+        <svg id="map" viewBox="0 0 600 640" aria-hidden="true"></svg>
+        <div class="readout" aria-live="polite">
+          <p id="picked"></p>
+          <button type="button" class="btn small" id="go" data-t="go" hidden>Ask about it</button>
+        </div>
+        <span class="side l" data-t="left">Your left</span><span class="side r" data-t="right">Your right</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices" class="prices wrap">
+    <h2 data-t="pricesH">Prices you know before you sit down</h2>
+    <ul id="menu"></ul>
+    <p class="note" data-t="pricesP">If a tooth needs more than we expected, we stop and agree on the new price with you first.</p>
+  </section>
+
+  <section id="first" class="first">
+    <div class="wrap">
+      <h2 data-t="firstH">Your first 40 minutes</h2>
+      <ol class="strip">
+        <li><b data-t="s1t">5 min</b><strong data-t="s1">We talk</strong><span data-t="s1p">You tell us what’s wrong, sitting upright.</span></li>
+        <li><b data-t="s2t">10 min</b><strong data-t="s2">We look</strong><span data-t="s2p">A small camera shows you on the screen what we see.</span></li>
+        <li><b data-t="s3t">15 min</b><strong data-t="s3">We check deeper</strong><span data-t="s3p">We take an X-ray if it’s needed, and explain the picture in plain words.</span></li>
+        <li><b data-t="s4t">10 min</b><strong data-t="s4">You decide</strong><span data-t="s4p">You get a written plan with prices. Start now, later or not at all.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="hand">
+    <div class="wrap hand-grid">
+      <svg viewBox="0 0 300 380" aria-hidden="true"><g fill="#fff"><rect x="62" y="70" width="42" height="170" rx="21"/><rect x="110" y="26" width="44" height="210" rx="22"/><rect x="160" y="38" width="43" height="200" rx="21"/><rect x="209" y="84" width="38" height="160" rx="19"/><rect x="28" y="186" width="44" height="140" rx="22" transform="rotate(-30 70 310)"/><path d="M62 196h185v76c0 62-38 92-92 92s-93-34-93-92z"/></g><g fill="none" stroke="#f3a49a" stroke-width="5" stroke-linecap="round"><path d="M92 262c30-24 78-30 124-12M88 300c20-28 40-38 62-40"/></g></svg>
+      <div>
+        <h2 data-t="handH">Raise your hand and we stop</h2>
+        <p data-t="handP">At any moment, for any reason. Many people feel nervous in the chair, so we agree on this signal before we begin.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="book">
+    <div class="wrap book-grid">
+      <form id="form" novalidate>
+        <h2 data-t="bookH">When should we call you?</h2>
+        <fieldset><legend class="vh" data-t="fWhen">Time for a call</legend><div class="chips" id="when"></div></fieldset>
+        <label><span data-t="fService">What do you need?</span><select name="service" id="service"></select></label>
+        <label><span data-t="fTooth">Which tooth?</span><select name="tooth" id="tooth"></select></label>
+        <div class="row">
+          <label><span data-t="fName">Your name</span><input name="name" id="name" autocomplete="name" maxlength="60" aria-describedby="e-name"><em id="e-name" class="err"></em></label>
+          <label><span data-t="fPhone">Phone</span><input name="phone" id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" aria-describedby="e-phone"><em id="e-phone" class="err"></em></label>
+        </div>
+        <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn" id="send" data-t="send">Ask for a call</button>
+        <p id="status" class="status" role="status"></p>
+        <p class="urgent" data-t="urgent">Swelling in the face, a fever or trouble breathing? Don’t wait for our call, get emergency care now.</p>
+      </form>
+      <aside class="tg">
+        <h3 data-t="tgH">What the clinic gets in Telegram</h3>
+        <p class="bubble" id="bubble"></p>
+        <p data-t="tgP">Change anything in the form and the message changes too. It arrives the moment a patient sends a request.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="visit" class="visit wrap">
+    <h2 data-t="visitH">Find us</h2>
+    <dl>
+      <div><dt data-t="vAddr">Address</dt><dd data-t="vAddrV">8 Example Lane, ground floor</dd></div>
+      <div><dt data-t="vHours">Hours</dt><dd data-t="vHoursV">Monday to Saturday, 9:00–19:00</dd></div>
+      <div><dt data-t="vAccess">Getting in</dt><dd data-t="vAccessV">No steps at the door, and a pram fits in the lobby</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer><p class="wrap" data-t="foot">Demo project. Quiet Tooth is not a real clinic, and this page is not medical advice.</p></footer>
+<script src="teeth.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
