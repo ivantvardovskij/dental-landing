@@ -1,21 +1,27 @@
 # Dental clinic landing page with a tooth map
 
-A patient taps the tooth that hurts and leaves a number. The clinic gets the request in Telegram, with the tooth already named. Demo project: Quiet Tooth is not a real clinic.
+A patient taps the tooth that hurts and leaves a number. The clinic gets the request by email, in Telegram or both, with the tooth already named. Demo project: Quiet Tooth is not a real clinic.
 
 - Interactive map of 32 teeth, drawn with SVG, plus a regular list for keyboards and screen readers
 - English and Ukrainian
 - Works on phones and computers
 - No frameworks: HTML, CSS, JavaScript and one Python function
-- The bot token stays on the server
+- API keys and tokens stay on the server
 - Input checks, a spam trap and a basic request limit
 
 ## Run locally
 
     python dev.py
 
-Open http://localhost:8766. Without a token the form runs in demo mode and sends nothing.
+Open http://localhost:8766. Without keys the form runs in demo mode and sends nothing.
 
-## Connect Telegram
+## Connect email
+
+1. Create an account at resend.com and an API key with sending access.
+2. Copy `.env.example` to `.env` and fill in `RESEND_API_KEY` and `LEAD_EMAIL`.
+3. Without your own domain, Resend delivers only to the address of your Resend account. To send to any address, verify a domain there and set `MAIL_FROM`.
+
+## Connect Telegram (optional)
 
 1. Create a bot with @BotFather and send it any message.
 2. Find your chat id, for example with @userinfobot.
@@ -23,7 +29,7 @@ Open http://localhost:8766. Without a token the form runs in demo mode and sends
 
 ## Deploy to Vercel
 
-Import the repository (no build step is needed) and add the same two environment variables.
+Import the repository (no build step is needed) and add the same environment variables.
 
 ## Tests
 

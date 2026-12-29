@@ -58,7 +58,7 @@ const UK = {
   bookH: "Коли вам зателефонувати?", fWhen: "Час для дзвінка", fService: "Що вам потрібно?", fTooth: "Який зуб?",
   fName: "Ваше ім’я", fPhone: "Телефон", send: "Замовити дзвінок",
   urgent: "Набрякло обличчя, піднялася температура чи важко дихати? Не чекайте на наш дзвінок, одразу звертайтеся по невідкладну допомогу.",
-  tgH: "Що отримує клініка в Telegram",
+  tgH: "Що отримує клініка на email",
   tgP: "Змініть будь-що у формі, і повідомлення теж зміниться. Воно приходить одразу, щойно пацієнт надішле заявку.",
   visitH: "Як нас знайти", vAddr: "Адреса", vAddrV: "пров. Прикладний, 8, перший поверх",
   vHours: "Години", vHoursV: "З понеділка до суботи, 9:00–19:00",
@@ -119,7 +119,7 @@ function drawMenu() {
   }));
 }
 
-// Keeps the map, the readout and the Telegram preview in step with the form.
+// Keeps the map, the readout and the email preview in step with the form.
 function update() {
   const tooth = $("tooth").value;
   document.querySelectorAll(".tooth").forEach((el) => el.classList.toggle("on", el.dataset.id === tooth));
